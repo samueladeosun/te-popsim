@@ -99,7 +99,11 @@ I am a PhD student in probability theory at the University of Freiburg, working 
 stochastic models of transposable elements. This repository implements classic models
 from the literature; it does not contain results from my own papers.
 
-<!-- add your LinkedIn / website link here -->
+[LinkedIn](https://www.linkedin.com/in/samuel-ayomide-adeosun-5943521a7) · [Website](https://samueladeosun.github.io)
+
+## Acknowledgement
+
+Developed with the help of Claude (Anthropic), an AI assistant.
 
 ## License
 
