@@ -1,7 +1,5 @@
 # te_popsim
 
-<!-- DRAFT by Claude: edit the marked sections until they sound like you. -->
-
 Simulating transposable elements ("jumping genes") in a population: how they invade,
 and when natural selection can stop them. The simulator is checked against exact
 mathematical results where they exist, and against standard approximations otherwise.
