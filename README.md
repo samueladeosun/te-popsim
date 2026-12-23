@@ -6,7 +6,7 @@ mathematical results where they exist, and against standard approximations other
 
 ![TE invasion scenarios](docs/figures/invasion_scenarios.png)
 
-## Why
+## Some background
 
 Transposable elements are DNA sequences that copy themselves to new places in the
 genome. About half of the human genome descends from them. A new TE that enters a
