@@ -44,9 +44,10 @@ def test_insertions_uniform_over_empty_sites():
     assert np.all(g.sum(axis=1) == 20)  # exactly 10 new copies each
     counts = g[:, 10:].sum(axis=0)  # 50 empty sites, expected 40000*10/50 each
     expected = m * 10 / 50
-    # each count is Bin(m, 1/5), so divide by (1 - 1/5); the counts sum to a constant,
-    # so the statistic is approximately chi-square with 49 df: mean 49, sd ~ 9.9
-    chi2 = ((counts - expected) ** 2 / expected).sum() / (1 - 10 / 50)
+    # each count is Bin(m, 1/5), so divide by (1 - 1/5); the 10 sites of a gamete are
+    # distinct (sampling without replacement), which adds a factor 50/49; after both
+    # corrections the statistic is approximately chi-square with 49 df: mean 49, sd ~ 9.9
+    chi2 = ((counts - expected) ** 2 / expected).sum() / (1 - 10 / 50) * (49 / 50)
     assert chi2 < 49 + 4 * 9.9
 
 
@@ -81,7 +82,8 @@ def test_neutral_mean_over_generations():
 def test_equilibrium_near_poisson_closure():
     # Approximate result, so only a sanity check: the closure assumes Poisson copy
     # numbers; in simulations they are a few percent over-dispersed, which lowers the
-    # equilibrium by 0-6 % (independent runs). A bug shifting m* by < ~7 % would pass.
+    # equilibrium by about 3 % on average (0-8 % over independent runs). A bug shifting
+    # m* by less than a few percent would pass.
     p = ts.Params(u=0.02, v=0.002, b=0.001)
     G = ts.initial_population(400, 2000, 4, rng(8))
     _, tr = ts.simulate(G, p, 1200, rng(9))

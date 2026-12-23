@@ -1,4 +1,4 @@
-# te_popsim
+# te-popsim
 
 Simulating transposable elements ("jumping genes") in a population: how they invade,
 and when natural selection can stop them. The simulator is checked against exact
@@ -45,11 +45,12 @@ generation:
 | Without selection: E[mean at generation t] = ((1+u)(1−v))ᵗ · n₀ | exact | 300 replicate populations |
 | Linear selection only (b = 0): no stable equilibrium | exact for the Poisson closure | unit test |
 | Equilibrium copy number m* under synergistic selection | approximate (Poisson closure) | long run within 10 % |
-| Rule of thumb m* ≈ (1 − 1/c − a) / b with c = (1+u)(1−v); ≈ (u − v − a) / b when u, v are small | approximate | within 3 % of the closure |
+| Rule of thumb m* ≈ (1 − 1/c − a) / b with c = (1+u)(1−v); ≈ (u − v − a) / b when u, v are small | approximate, for m* well above 1 | within 3 % of the closure |
 
-The statistical tests require each simulated mean to lie within four standard errors of
-its exact value, with fixed seeds, so they are deterministic; rerun with hundreds of
-other seeds, they never failed. The gamete test is sensitive enough to reject
+The tests of exact means require each simulated mean to lie within four standard errors
+of its exact value; the uniformity test is a chi-square test, and the equilibrium test
+allows 10 %. All seeds are fixed, so the tests are deterministic; rerun with hundreds of
+other seeds, the exact-mean tests never failed. The gamete test is sensitive enough to reject
 (1+u−v) in place of (1+u)(1−v), a difference of only u·v = 0.005 (at five standard
 errors); errors of that size would slip through the coarser population-level tests.
 
@@ -61,8 +62,8 @@ percent below m* in large populations.
 ## Install and run
 
 ```bash
-git clone https://github.com/samueladeosun/te_popsim.git
-cd te_popsim
+git clone https://github.com/samueladeosun/te-popsim.git
+cd te-popsim
 pip install -e ".[dev]"
 pytest -q                               # about 35 seconds
 python examples/invasion_scenarios.py   # reproduces the figure (about a minute)
